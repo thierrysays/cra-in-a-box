@@ -12,7 +12,7 @@ the claim in the row above it.
 | R1 | Early-warning clock | 24 hours from awareness | Art. 14(1)(a) | `test_the_two_early_clocks_run_from_awareness` |
 | R2 | Notification clock | 72 hours from awareness | Art. 14(1)(b) | `test_the_two_early_clocks_run_from_awareness` |
 | R3 | Vulnerability final clock | 14 days from the corrective measure becoming available | Art. 14(1)(c) | `test_vulnerability_final_clock_runs_from_the_corrective_measure` |
-| R4 | Incident final clock | one month from the 72-hour notification | Art. 14(4)(c) | `test_incident_final_clock_runs_from_the_notification` |
+| R4 | Incident final clock | one **calendar** month from the 72-hour notification, per Reg. 1182/71 Art. 3(2)(c) — not thirty days | Art. 14(4)(c) | `test_incident_final_clock_runs_from_the_notification`, `test_H1`–`test_H4` |
 | R5 | Awareness must be attributed | an unnamed or "unknown" source | Art. 14(1) | `test_awareness_must_be_attributed` |
 | R6 | Awareness cannot be future-dated | a timestamp after now | — | `test_awareness_cannot_be_in_the_future` |
 | R7 | **Awareness is immutable once filed** | backdating after a filing exists | — | `test_awareness_cannot_be_amended_once_anything_is_filed` |

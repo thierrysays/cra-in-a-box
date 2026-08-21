@@ -61,7 +61,7 @@ Article 14 is a state machine with three cumulative, single-use stages.
 | `early_warning` | **24 h** | awareness |
 | `notification` | **72 h** | awareness |
 | `final_report` | **14 days** (vulnerability) | corrective measure available |
-| `final_report` | **30 days** (incident) | the 72-hour notification being filed |
+| `final_report` | **one calendar month** (incident) | the 72-hour notification being filed |
 
 Recipients: ENISA and the coordinating CSIRT.
 
@@ -75,6 +75,13 @@ filing, and requires a written reason. → ADR 0005
 **Awareness must be attributed.** `""`, `"unknown"` and `"n/a"` are refused. The
 24-hour clock starts at an organisational fact, and an unattributed one cannot
 be defended.
+
+**A month is a month.** Article 14(4)(c) says "one month", and
+Regulation (EEC, Euratom) No 1182/71 Article 3(2)(c) defines that as running to
+the corresponding day of the following month. Thirty days is not the same
+figure: a notification filed on 31 January is due on 28 or 29 February, not on
+2 March. `add_months` clamps to the last day of the target month, the same
+conservative direction as `add_years`.
 
 **Late filings are accepted and stamped.** `late_by_minutes` is recorded, never
 zeroed. A tool that refuses a late filing produces no filing at all, which is

@@ -69,6 +69,30 @@ def parse_iso(value: str) -> datetime:
     return moment.astimezone(timezone.utc)
 
 
+def add_months(moment: datetime, months: int) -> datetime:
+    """Add calendar months, clamping to the last day of the target month.
+
+    Article 14(4)(c) gives "one month" for the final report on a severe
+    incident. In EU law a period expressed in months runs to the corresponding
+    day of the following month, and where there is no corresponding day, to that
+    month's last day — Regulation (EEC, Euratom) No 1182/71, Article 3(2)(c).
+
+    Thirty days is not that. A notification filed on 31 January is due on 28 or
+    29 February, not on 2 March: the approximation gives away two days of a
+    deadline whose breach is itself reportable. The same argument as
+    :func:`add_years`, one unit down.
+    """
+    total = moment.month - 1 + months
+    year = moment.year + total // 12
+    month = total % 12 + 1
+    day = moment.day
+    while True:
+        try:
+            return moment.replace(year=year, month=month, day=day)
+        except ValueError:
+            day -= 1
+
+
 def add_years(moment: datetime, years: int) -> datetime:
     """Add calendar years, clamping 29 February to 28 February.
 

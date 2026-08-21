@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Iterable
 
-from ..clock import iso, parse_iso
+from ..clock import add_months, iso, parse_iso
 from ..errors import ConfigurationError, ReportingSequenceError
 
 TRIGGERS = ("actively_exploited_vulnerability", "severe_incident")
@@ -46,7 +46,11 @@ STAGES = ("early_warning", "notification", "final_report")
 EARLY_WARNING_HOURS = 24
 NOTIFICATION_HOURS = 72
 FINAL_VULNERABILITY_DAYS = 14
-FINAL_INCIDENT_DAYS = 30
+#: Article 14(4)(c) says "one month", not thirty days. A calendar month is what
+#: Regulation (EEC, Euratom) No 1182/71 Article 3(2)(c) defines, and the two
+#: differ by up to three days — on a deadline whose breach is itself reportable.
+#: See :func:`cra_in_a_box.clock.add_months`.
+FINAL_INCIDENT_MONTHS = 1
 
 RECIPIENTS = ("ENISA", "coordinating CSIRT")
 
@@ -211,7 +215,7 @@ class Case:
             filed = self.filed(stage="notification")
             if filed is None:
                 return None
-            return parse_iso(filed.filed_at) + timedelta(days=FINAL_INCIDENT_DAYS)
+            return add_months(parse_iso(filed.filed_at), FINAL_INCIDENT_MONTHS)
         raise ConfigurationError(f"unknown stage {stage!r}")
 
     def filed(self, stage: str) -> Filing | None:

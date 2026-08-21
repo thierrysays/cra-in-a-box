@@ -19,7 +19,7 @@ from .clock import SystemClock, iso, parse_iso
 from .fleet import Fleet
 from .reporting.article14 import (
     EARLY_WARNING_HOURS,
-    FINAL_INCIDENT_DAYS,
+    FINAL_INCIDENT_MONTHS,
     FINAL_VULNERABILITY_DAYS,
     NOTIFICATION_HOURS,
     RECIPIENTS,
@@ -103,8 +103,8 @@ def cmd_deadlines(args: argparse.Namespace) -> int:
             print("  final report  (14d)  clock not started — it runs from the date "
                   "a corrective or mitigating measure becomes available")
     else:
-        print(f"  final report  ({FINAL_INCIDENT_DAYS}d) runs one month from the "
-              f"72-hour notification, once that is filed")
+        print(f"  final report  ({FINAL_INCIDENT_MONTHS}mo) runs one calendar "
+              f"month from the 72-hour notification, once that is filed")
     return 0
 
 

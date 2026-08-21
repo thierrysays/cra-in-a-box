@@ -183,6 +183,7 @@ included the version (making every diff unreadable), `2.0` comparing unequal to
 
 ## Documentation
 
+- [**Getting started**](docs/GETTING_STARTED.md) — from a machine with nothing installed to a defensible reporting position, assuming no Python and no terminal experience
 - [Architecture](docs/ARCHITECTURE.md) — the chain, the three reductions, and why they are separated
 - [Control map](docs/CONTROL_MAP.md) — obligation → implementation → the test that proves it
 - [Functional specification](docs/FUNCTIONAL_SPEC.md) — actors, requirements, and what counts as the build being good

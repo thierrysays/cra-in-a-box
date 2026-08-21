@@ -89,7 +89,7 @@ def test_deadlines_command_refuses_a_future_awareness(capsys):
 def test_deadlines_command_handles_the_incident_clock(capsys):
     assert main(["deadlines", "--aware-at", "2026-08-01T07:20:00Z",
                  "--trigger", "severe_incident"]) == 0
-    assert "one month from the" in capsys.readouterr().out
+    assert "one calendar month from the" in capsys.readouterr().out
 
 
 def test_scan_command_exits_non_zero_when_something_is_reportable(tmp_path, capsys):

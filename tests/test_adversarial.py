@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from cra_in_a_box.canonical import SigningKey
+from cra_in_a_box.clock import iso
 from cra_in_a_box.errors import ConfigurationError, ReportingSequenceError
 from cra_in_a_box.purl import purl_base
 from cra_in_a_box.reporting.article14 import Case
@@ -200,3 +201,51 @@ def test_G3_qualifiers_and_subpath_do_not_split_identity():
     a = purl_base("pkg:deb/debian/openssl@3.0.11?arch=amd64")
     b = purl_base("pkg:deb/debian/openssl@3.0.14?arch=arm64")
     assert a == b
+
+
+# ---------------------------------------------- Article 14(4)(c): one month
+
+def test_H1_add_months_is_a_calendar_month_not_thirty_days():
+    """Regulation 1182/71 Art. 3(2)(c): a month runs to the corresponding day."""
+    from cra_in_a_box.clock import add_months
+    d = datetime(2026, 1, 31, 9, 0, tzinfo=timezone.utc)
+    # 31 January + one month is the last day of February, not 2 March.
+    assert add_months(d, 1) == datetime(2026, 2, 28, 9, 0, tzinfo=timezone.utc)
+    assert add_months(d, 1) != d + timedelta(days=30)
+
+
+def test_H2_add_months_clamps_into_a_leap_february():
+    from cra_in_a_box.clock import add_months
+    d = datetime(2028, 1, 31, 9, 0, tzinfo=timezone.utc)
+    assert add_months(d, 1) == datetime(2028, 2, 29, 9, 0, tzinfo=timezone.utc)
+
+
+def test_H3_add_months_crosses_a_year_boundary():
+    from cra_in_a_box.clock import add_months
+    d = datetime(2026, 12, 15, 9, 0, tzinfo=timezone.utc)
+    assert add_months(d, 1) == datetime(2027, 1, 15, 9, 0, tzinfo=timezone.utc)
+
+
+def test_H4_incident_final_report_is_due_a_calendar_month_after_notification():
+    """The deadline the thirty-day approximation used to give away."""
+    from cra_in_a_box.clock import add_months
+    aware = datetime(2026, 1, 30, 8, 0, tzinfo=timezone.utc)
+    now = aware
+    c = Case(case_id="CASE-INC", trigger="severe_incident", product_id="GEA-100",
+             aware_at=aware, aware_by="A. Named", now=now)
+    ew = dict(EW)
+    ew["notification_type"] = "severe_incident"
+    ew["unlawful_or_malicious_suspected"] = False
+    c.file("early_warning", ew, now=aware + timedelta(hours=1))
+
+    filed_at = aware + timedelta(hours=40)
+    c.file("notification", {
+        "general_nature": "x" * 40, "corrective_measures_taken": "y" * 40,
+        "user_measures": "z" * 40, "detected_at": iso(aware),
+        "occurred_at": iso(aware), "initial_assessment": "w" * 40,
+    }, now=filed_at)
+
+    due = c.due_at("final_report")
+    assert due == add_months(filed_at, 1)
+    assert due != filed_at + timedelta(days=30), (
+        "a calendar month and thirty days must not coincide here")

@@ -22,10 +22,10 @@ Near-identical to the sibling runtime's module. Duplicated on purpose — ADR 00
 
 ### `clock.py`
 
-`SystemClock`, `FrozenClock`, `iso()`, `parse_iso()`, `add_years()`.
+`SystemClock`, `FrozenClock`, `iso()`, `parse_iso()`, `add_years()`, `add_months()`.
 
 Article 14 **is** a clock, so time has to be injectable or the deadline logic
-cannot be tested at its boundary. `add_years` is leap-safe; never use
+cannot be tested at its boundary. `add_years` and `add_months` are leap- and month-end-safe; never use
 `.replace(year=…)`.
 
 ### `purl.py`
@@ -151,7 +151,7 @@ Stages are cumulative and single-use: `early_warning` → `notification` →
 | `early_warning` | 24 h | awareness |
 | `notification` | 72 h | awareness |
 | `final_report` (vulnerability) | 14 days | corrective measure available |
-| `final_report` (incident) | 30 days | the 72-hour notification being filed |
+| `final_report` (incident) | one calendar month | the 72-hour notification being filed |
 
 Recipients: `("ENISA", "coordinating CSIRT")`.
 
@@ -195,7 +195,10 @@ Builds the Annex VII technical file. **Prints its gaps first**, and reports
 `complete` only when every element has evidence. Never emits a heading with
 "TBD" content.
 
-Retention: ten years from placing on the market, via `add_years`.
+Retention: **ten years from placing on the market, or the end of the support
+period, whichever is longer** (Article 13). `techdoc_retention_until` takes the
+`max` of the two — a fifteen-year support period carries a fifteen-year
+retention, not a ten-year one.
 
 ---
 
