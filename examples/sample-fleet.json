@@ -1,0 +1,219 @@
+{
+  "schema": "cra-in-a-box/fleet/v1",
+  "products": [
+    {
+      "product_id": "GEA-100",
+      "name": "GEA-100 inspection controller",
+      "manufacturer": "Glossolalie Advisory (showcase)",
+      "cra_class": "important-class-ii",
+      "conformity_route": "third-party assessment (Module B+C or Module H)",
+      "placed_on_market": "2026-03-01T00:00:00Z",
+      "support_period_end": "2031-03-01T00:00:00Z",
+      "intended_purpose": "Vision-based weld inspection controller for industrial production lines, with network management and remote update.",
+      "shorter_support_justification": null,
+      "techdoc_retention_until": "2036-03-01T00:00:00.000Z"
+    },
+    {
+      "product_id": "GEA-50",
+      "name": "GEA-50 edge gateway",
+      "manufacturer": "Glossolalie Advisory (showcase)",
+      "cra_class": "important-class-i",
+      "conformity_route": "full application of harmonised standards, common specifications or European cybersecurity certification scheme; otherwise third-party assessment (Module B+C or H)",
+      "placed_on_market": "2025-11-15T00:00:00Z",
+      "support_period_end": "2030-11-15T00:00:00Z",
+      "intended_purpose": "Edge gateway aggregating shop-floor telemetry and forwarding it over TLS to a plant historian.",
+      "shorter_support_justification": null,
+      "techdoc_retention_until": "2035-11-15T00:00:00.000Z"
+    },
+    {
+      "product_id": "GEA-10",
+      "name": "GEA-10 sensor node",
+      "manufacturer": "Glossolalie Advisory (showcase)",
+      "cra_class": "default",
+      "conformity_route": "internal control (Module A) — self-assessment",
+      "placed_on_market": "2025-09-30T00:00:00Z",
+      "support_period_end": "2026-12-31T00:00:00Z",
+      "intended_purpose": "Battery-powered environmental sensor node reporting over a low-power radio link.",
+      "shorter_support_justification": "Expected product lifetime is 14 months; the node is a consumable replaced at each maintenance cycle. Article 13(8) second subparagraph.",
+      "techdoc_retention_until": "2035-09-30T00:00:00.000Z"
+    }
+  ],
+  "devices": [
+    {
+      "device_id": "GEA-100-001",
+      "product_id": "GEA-100",
+      "firmware_version": "2.3.0",
+      "security_version": 7,
+      "deployed_at": "2026-04-02T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-100-002",
+      "product_id": "GEA-100",
+      "firmware_version": "2.3.0",
+      "security_version": 7,
+      "deployed_at": "2026-04-02T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-100-003",
+      "product_id": "GEA-100",
+      "firmware_version": "2.3.0",
+      "security_version": 7,
+      "deployed_at": "2026-04-02T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-100-004",
+      "product_id": "GEA-100",
+      "firmware_version": "2.2.1",
+      "security_version": 6,
+      "deployed_at": "2026-04-02T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-50-001",
+      "product_id": "GEA-50",
+      "firmware_version": "1.8.4",
+      "security_version": 4,
+      "deployed_at": "2026-01-20T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-50-002",
+      "product_id": "GEA-50",
+      "firmware_version": "1.8.4",
+      "security_version": 4,
+      "deployed_at": "2026-01-20T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-50-003",
+      "product_id": "GEA-50",
+      "firmware_version": "1.8.4",
+      "security_version": 4,
+      "deployed_at": "2026-01-20T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-50-004",
+      "product_id": "GEA-50",
+      "firmware_version": "1.8.4",
+      "security_version": 4,
+      "deployed_at": "2026-01-20T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-50-005",
+      "product_id": "GEA-50",
+      "firmware_version": "1.8.4",
+      "security_version": 4,
+      "deployed_at": "2026-01-20T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-50-006",
+      "product_id": "GEA-50",
+      "firmware_version": "1.8.4",
+      "security_version": 4,
+      "deployed_at": "2026-01-20T00:00:00Z",
+      "site": "Lyon"
+    },
+    {
+      "device_id": "GEA-10-001",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-002",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-003",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-004",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-005",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-006",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-007",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-008",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-009",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-010",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-011",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    },
+    {
+      "device_id": "GEA-10-012",
+      "product_id": "GEA-10",
+      "firmware_version": "0.9.2",
+      "security_version": 2,
+      "deployed_at": "2025-10-05T00:00:00Z",
+      "site": "Rennes"
+    }
+  ]
+}

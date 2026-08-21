@@ -1,0 +1,110 @@
+{
+  "schema": "cra-in-a-box/advisory-feed/v1",
+  "source": "offline demonstration feed",
+  "advisories": [
+    {
+      "id": "CVE-2026-31337",
+      "summary": "Heap overflow in the OpenSSL certificate parser reachable from TLS handshake.",
+      "severity": "critical",
+      "cvss": 9.1,
+      "published": "2026-09-15T06:00:00Z",
+      "known_exploited": true,
+      "references": [
+        "https://example.invalid/advisories/CVE-2026-31337"
+      ],
+      "affects": [
+        {
+          "purl": "pkg:deb/debian/openssl",
+          "introduced": "3.0.0",
+          "fixed": "3.0.14",
+          "versions": []
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-20001",
+      "summary": "Denial of service in zlib inflate on malformed streams.",
+      "severity": "medium",
+      "cvss": 5.5,
+      "published": "2026-06-02T00:00:00Z",
+      "known_exploited": false,
+      "references": [],
+      "affects": [
+        {
+          "purl": "pkg:deb/debian/zlib",
+          "introduced": "1.2.0",
+          "fixed": "1.3.0",
+          "versions": []
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-20002",
+      "summary": "Path traversal in the libcamera IPA module loader.",
+      "severity": "high",
+      "cvss": 7.8,
+      "published": "2026-07-11T00:00:00Z",
+      "known_exploited": false,
+      "references": [],
+      "affects": [
+        {
+          "purl": "pkg:deb/debian/libcamera",
+          "introduced": "0.2.0",
+          "fixed": "0.4.0",
+          "versions": []
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-20003",
+      "summary": "Integer overflow in the CPython tarfile module.",
+      "severity": "medium",
+      "cvss": 6.2,
+      "published": "2026-05-20T00:00:00Z",
+      "known_exploited": false,
+      "references": [],
+      "affects": [
+        {
+          "purl": "pkg:deb/debian/python3",
+          "introduced": "3.11.0",
+          "fixed": "3.12.0",
+          "versions": []
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-20004",
+      "summary": "Improper certificate validation in paho-mqtt when hostname checking is disabled.",
+      "severity": "high",
+      "cvss": 7.4,
+      "published": "2026-04-04T00:00:00Z",
+      "known_exploited": false,
+      "references": [],
+      "affects": [
+        {
+          "purl": "pkg:pypi/paho-mqtt",
+          "introduced": "1.0.0",
+          "fixed": "2.0.0",
+          "versions": []
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-20005",
+      "summary": "Side-channel in the Zephyr crypto shim on selected targets.",
+      "severity": "low",
+      "cvss": 3.1,
+      "published": "2026-02-18T00:00:00Z",
+      "known_exploited": false,
+      "references": [],
+      "affects": [
+        {
+          "purl": "pkg:generic/zephyr",
+          "introduced": "3.0.0",
+          "fixed": "3.7.0",
+          "versions": []
+        }
+      ]
+    }
+  ]
+}

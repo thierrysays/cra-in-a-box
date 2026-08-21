@@ -1,0 +1,107 @@
+{
+  "schema": "cra-in-a-box/article14-case/v1",
+  "case_id": "CASE-2026-004",
+  "trigger": "actively_exploited_vulnerability",
+  "product_id": "GEA-100",
+  "advisory_id": "CVE-2026-31337",
+  "devices_affected": 3,
+  "aware_at": "2026-09-15T07:20:00.000Z",
+  "aware_by": "duty security officer (SOC handover, 07:20 UTC)",
+  "opened_at": "2026-09-15T08:40:00.000Z",
+  "corrective_measure_available_at": "2026-09-19T06:40:00.000Z",
+  "recipients": [
+    "ENISA",
+    "coordinating CSIRT"
+  ],
+  "filings": [
+    {
+      "stage": "early_warning",
+      "filed_at": "2026-09-15T10:40:00.000Z",
+      "due_at": "2026-09-16T07:20:00.000Z",
+      "late": false,
+      "late_by_minutes": 0,
+      "recipients": [
+        "ENISA",
+        "coordinating CSIRT"
+      ],
+      "payload": {
+        "notification_type": "actively exploited vulnerability",
+        "manufacturer_name": "Glossolalie Advisory (showcase)",
+        "product_identification": "GEA-100 inspection controller, firmware 2.3.0",
+        "title": "Actively exploited heap overflow in bundled OpenSSL"
+      }
+    },
+    {
+      "stage": "notification",
+      "filed_at": "2026-09-17T06:40:00.000Z",
+      "due_at": "2026-09-18T07:20:00.000Z",
+      "late": false,
+      "late_by_minutes": 0,
+      "recipients": [
+        "ENISA",
+        "coordinating CSIRT"
+      ],
+      "payload": {
+        "general_nature": "CVE-2026-31337: heap overflow in the OpenSSL certificate parser, reachable from the TLS handshake on the management interface. Exploitation observed against internet-exposed units.",
+        "corrective_measures_taken": "Management interface restricted to the maintenance VLAN by remote configuration push; patched firmware 2.3.1 in validation.",
+        "user_measures": "Restrict the management interface to a trusted network and install firmware 2.3.1 as soon as it is published."
+      }
+    },
+    {
+      "stage": "final_report",
+      "filed_at": "2026-09-28T06:40:00.000Z",
+      "due_at": "2026-10-03T06:40:00.000Z",
+      "late": false,
+      "late_by_minutes": 0,
+      "recipients": [
+        "ENISA",
+        "coordinating CSIRT"
+      ],
+      "payload": {
+        "description": "Heap overflow in the OpenSSL certificate parser reachable from the TLS handshake on the GEA-100 management interface.",
+        "severity": "critical",
+        "impact": "Remote code execution on units whose management interface was reachable from an untrusted network. Three units affected.",
+        "security_update_details": "Firmware 2.3.1, security version 8, OpenSSL 3.0.15. Signed manifest with rollback protection; mandatory update.",
+        "corrective_measure_available_at": "2026-09-19T06:40:00.000Z"
+      }
+    }
+  ],
+  "status": {
+    "case_id": "CASE-2026-004",
+    "trigger": "actively_exploited_vulnerability",
+    "product_id": "GEA-100",
+    "advisory_id": "CVE-2026-31337",
+    "devices_affected": 3,
+    "aware_at": "2026-09-15T07:20:00.000Z",
+    "aware_by": "duty security officer (SOC handover, 07:20 UTC)",
+    "as_of": "2026-09-28T06:40:00.000Z",
+    "stages": [
+      {
+        "stage": "early_warning",
+        "state": "filed",
+        "due_at": "2026-09-16T07:20:00.000Z",
+        "filed_at": "2026-09-15T10:40:00.000Z",
+        "late_by_minutes": 0,
+        "minutes": null
+      },
+      {
+        "stage": "notification",
+        "state": "filed",
+        "due_at": "2026-09-18T07:20:00.000Z",
+        "filed_at": "2026-09-17T06:40:00.000Z",
+        "late_by_minutes": 0,
+        "minutes": null
+      },
+      {
+        "stage": "final_report",
+        "state": "filed",
+        "due_at": "2026-10-03T06:40:00.000Z",
+        "filed_at": "2026-09-28T06:40:00.000Z",
+        "late_by_minutes": 0,
+        "minutes": null
+      }
+    ],
+    "complete": true,
+    "breaches": 0
+  }
+}

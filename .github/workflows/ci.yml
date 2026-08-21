@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q
+
+  chain:
+    # The demonstration is part of the build. If the chain stops refusing what it
+    # is supposed to refuse, that is a failed build and not a changed demo.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: python -m cra_in_a_box.cli demo --out ./run
+      - name: the patched build must be clean
+        run: |
+          python -m cra_in_a_box.cli scan \
+            --sbom ./run/sbom-2.3.1.cdx.json \
+            --feed ./run/advisories.json \
+            --fleet ./run/fleet.json
+      - name: the shipped build must NOT be clean
+        run: |
+          if python -m cra_in_a_box.cli scan \
+              --sbom ./run/sbom-2.3.0.cdx.json \
+              --feed ./run/advisories.json \
+              --fleet ./run/fleet.json; then
+            echo "expected a reportable finding on 2.3.0 and got none"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cra-artifacts
+          path: run/

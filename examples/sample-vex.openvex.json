@@ -1,0 +1,81 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:vex:gea-100:2026-09",
+  "author": "Glossolalie Advisory (showcase)",
+  "timestamp": "2026-09-15T08:40:00.000Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2026-20001"
+      },
+      "products": [
+        {
+          "@id": "GEA-100"
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-09-12T08:40:00.000Z",
+      "author": "k.mercier (product security)",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "zlib inflate is linked but only reached through the update verifier, which processes signed archives exclusively."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-20003"
+      },
+      "products": [
+        {
+          "@id": "GEA-100"
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-09-12T08:40:00.000Z",
+      "author": "k.mercier (product security)",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The tarfile module is stripped from the firmware image."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-20005"
+      },
+      "products": [
+        {
+          "@id": "GEA-100"
+        }
+      ],
+      "status": "not_affected",
+      "timestamp": "2026-09-12T08:40:00.000Z",
+      "author": "s.varga (firmware)",
+      "justification": "inline_mitigations_already_exist",
+      "impact_statement": "Crypto shim is disabled; the STM32H5 hardware accelerator is used instead."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-20004"
+      },
+      "products": [
+        {
+          "@id": "GEA-100"
+        }
+      ],
+      "status": "affected",
+      "timestamp": "2026-09-12T08:40:00.000Z",
+      "author": "k.mercier (product security)",
+      "action_statement": "Hostname verification is enabled by default from 2.3.0; operators on earlier builds must set mqtt.tls.verify_hostname=true."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-20002"
+      },
+      "products": [
+        {
+          "@id": "GEA-100"
+        }
+      ],
+      "status": "under_investigation",
+      "timestamp": "2026-04-26T08:40:00.000Z",
+      "author": "s.varga (firmware)"
+    }
+  ]
+}

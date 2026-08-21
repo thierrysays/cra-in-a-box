@@ -1,0 +1,24 @@
+{
+  "schema": "cra-in-a-box/update-manifest/v1",
+  "product_id": "GEA-100",
+  "to_version": "2.3.1",
+  "security_version": 8,
+  "applies_to": [
+    "*"
+  ],
+  "artifact_digest": "sha256:eadea167aea1d8d2ea58396694de350e8c48fea88384583c520b3b9b547703ce",
+  "artifact_bytes": 47,
+  "sbom_digest": "sha256:d6faa3f30d511ca7f7176d39b9609f4a1f2ea39137b0c89453a4dbed9f8b8c32",
+  "released_at": "2026-09-19T06:40:00.000Z",
+  "mandatory": true,
+  "changelog": "Updates bundled OpenSSL to 3.0.15, remediating CVE-2026-31337.",
+  "fixes": [
+    "CVE-2026-31337"
+  ],
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "release-signing-2026",
+    "value": "T8aqsJwwcNZcrkikwVzIoOvZYjPufTC8+v34z9WKhMqa0zf+Ha7/f/L09w0iyaerTUskHCold0NovzvCjxF+Bg==",
+    "covers_digest": "sha256:c1d15f5fcd413ba84a650d210d9e377186d844e988fc4cceae89ca79048347e1"
+  }
+}
