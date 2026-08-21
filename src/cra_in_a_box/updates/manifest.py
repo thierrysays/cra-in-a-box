@@ -28,8 +28,13 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from ..canonical import digest_file, is_digest, sign_document, verify_document
-from ..canonical import SigningKey
+from ..canonical import (
+    SigningKey,
+    digest_file,
+    is_digest,
+    sign_document,
+    verify_document,
+)
 from ..clock import iso
 from ..errors import ConfigurationError, RollbackAttempt, UpdateRejected
 

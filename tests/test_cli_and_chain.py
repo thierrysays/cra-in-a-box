@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 import os
 
-import pytest
-
 from cra_in_a_box.cli import main
 from cra_in_a_box.demo import run, write_artifacts
 
@@ -175,9 +173,10 @@ def test_support_command(tmp_path, capsys):
 
 
 def test_update_verify_command_refuses_a_rollback(tmp_path, capsys):
+    from datetime import datetime, timezone
+
     from cra_in_a_box.canonical import SigningKey
     from cra_in_a_box.updates import build_update_manifest
-    from datetime import datetime, timezone
 
     key = SigningKey.generate("k1")
     artifact = tmp_path / "fw.bin"

@@ -29,14 +29,14 @@ use during an incident.
 from __future__ import annotations
 
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Iterable
 
 from ..canonical import bare_hex, canonical_bytes, digest, is_digest
-from ..purl import purl_base
 from ..clock import iso
 from ..errors import ConfigurationError, SbomInvalid
+from ..purl import purl_base
 
 SPEC_VERSION = "1.6"
 BOM_FORMAT = "CycloneDX"

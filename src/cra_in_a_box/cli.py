@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timedelta
+from datetime import timedelta
 from typing import Any
 
 from . import __version__
@@ -31,9 +31,33 @@ from .vex import VexDocument
 from .vuln import AdvisoryFeed, scan, triage_summary
 
 
+class InputUnreadable(Exception):
+    """A file this tool was pointed at cannot be read as the JSON it expects."""
+
+
 def _load(path: str) -> Any:
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+    """Read a JSON input, turning every failure into a stated reason.
+
+    A tool whose output is a compliance artefact must not answer a wrong path
+    with a stack trace. The operator cannot tell, from a traceback, whether the
+    scan found nothing or never ran — and those have opposite consequences on
+    11 September 2026.
+    """
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except FileNotFoundError:
+        raise InputUnreadable(f"file not found: {path}") from None
+    except IsADirectoryError:
+        raise InputUnreadable(f"path is a directory, not a file: {path}") from None
+    except PermissionError:
+        raise InputUnreadable(f"permission denied: {path}") from None
+    except UnicodeDecodeError as exc:
+        raise InputUnreadable(f"{path} is not UTF-8 text: {exc}") from None
+    except json.JSONDecodeError as exc:
+        raise InputUnreadable(f"{path} is not valid JSON: {exc}") from None
+    except OSError as exc:
+        raise InputUnreadable(f"cannot read {path}: {exc}") from None
 
 
 def _dump(path: str, payload: Any) -> None:
@@ -76,8 +100,8 @@ def cmd_deadlines(args: argparse.Namespace) -> int:
             print(f"  final report  (14d)  {iso(final)}   "
                   f"from the corrective measure becoming available")
         else:
-            print(f"  final report  (14d)  clock not started — it runs from the date "
-                  f"a corrective or mitigating measure becomes available")
+            print("  final report  (14d)  clock not started — it runs from the date "
+                  "a corrective or mitigating measure becomes available")
     else:
         print(f"  final report  ({FINAL_INCIDENT_DAYS}d) runs one month from the "
               f"72-hour notification, once that is filed")
@@ -306,7 +330,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except InputUnreadable as exc:
+        # Exit 2, deliberately distinct from the 1 that means "this tool ran and
+        # found something you must act on". A CI job has to be able to tell a
+        # reportable finding from a broken invocation.
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":  # pragma: no cover

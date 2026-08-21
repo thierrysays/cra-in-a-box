@@ -28,8 +28,9 @@ from typing import Any
 
 from ..clock import iso
 from ..fleet.inventory import Fleet
+from ..purl import purl_base
 from ..vex.statements import VexDocument
-from .feed import AdvisoryFeed, purl_base
+from .feed import AdvisoryFeed
 
 #: VEX statuses that remove a finding from the work queue.
 SUPPRESSING_STATUSES = ("not_affected", "fixed")
@@ -197,4 +198,4 @@ def triage_summary(result: dict[str, Any]) -> str:
             f"  · {counts['needs_manual_review']} finding(s) need manual review "
             "(version could not be ordered — counted as actionable)"
         )
-    return line
+    return str(line)

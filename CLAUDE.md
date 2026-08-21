@@ -14,6 +14,7 @@ pip install -e ".[dev]"
 make test          # 110 tests, ~0.3s
 make demo          # whole chain -> ./run (13 artefacts + 2 firmware payloads)
 make scan          # coverage + scan; both exit non-zero on a finding, by design
+make qa            # lint, strict types, SAST, dependency advisories, coverage gate
 crab deadlines --aware-at 2026-09-15T07:20:00Z    # the one-shot utility
 python -m pytest tests/test_article14.py -k awareness
 ```
@@ -37,6 +38,11 @@ deliberate: both belong in CI. Do not "fix" the exit code.
 | `updates/` | Signed manifests, anti-rollback, device-side verification |
 | `techdoc/` | Annex VII pack **with its gap list** |
 | `docs/CONTROL_MAP.md` | Obligation → implementation → the test that proves it |
+| `docs/ARCHITECTURE.md` | The chain and the three reductions |
+| `docs/TECHNICAL_REFERENCE.md` | Module by module; the exit codes are API |
+| `docs/FUNCTIONAL_SPEC.md` | Actors, requirements, acceptance criteria |
+| `docs/THREAT_MODEL.md` | What is defended; residual risk R-1 to R-6 |
+| `tests/test_adversarial.py` | Attacks on the obligations, not exercises of them |
 
 ## Invariants — do not break these without an ADR
 

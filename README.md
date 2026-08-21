@@ -169,8 +169,12 @@ src/cra_in_a_box/
 ## Tests
 
 ```
-python -m pytest        # 110 tests
+python -m pytest        # the suite
+make qa                 # lint, strict types, SAST, dependency advisories, coverage gate
 ```
+
+`make qa` is what CI runs, and everything in it fails the build. A convention
+that is not machine-checked is a preference, and preferences drift.
 
 Three real defects were found by these tests during construction and are
 recorded in the [build log](docs/BUILD_LOG.en.md): component identity that
@@ -179,7 +183,12 @@ included the version (making every diff unreadable), `2.0` comparing unequal to
 
 ## Documentation
 
+- [Architecture](docs/ARCHITECTURE.md) — the chain, the three reductions, and why they are separated
 - [Control map](docs/CONTROL_MAP.md) — obligation → implementation → the test that proves it
+- [Functional specification](docs/FUNCTIONAL_SPEC.md) — actors, requirements, and what counts as the build being good
+- [Technical reference](docs/TECHNICAL_REFERENCE.md) — module by module, and the exit codes, which are API
+- [Threat model](docs/THREAT_MODEL.md) — what is defended, and the residual risk that is accepted rather than overlooked
+- [Audit, 21 August 2026](docs/AUDIT-2026-08-21.md) — an external review at v0.1.0, with what it found
 - [Build log](docs/BUILD_LOG.en.md) ([français](docs/BUILD_LOG.fr.md))
 - [Architecture decisions](docs/adr/)
 - [Security policy](SECURITY.md) — the repository's own coordinated disclosure policy, which Annex I Part II(5) requires of a manufacturer

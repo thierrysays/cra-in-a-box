@@ -164,4 +164,4 @@ def verify_document(document: Any, public_keys: dict[str, str]) -> str:
         raise SignatureInvalid(
             f"signature from {key_id!r} does not verify against the document"
         ) from exc
-    return key_id
+    return str(key_id)

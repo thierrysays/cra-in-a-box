@@ -28,7 +28,7 @@ from .techdoc import build_pack, render_markdown
 from .updates import apply_update, build_update_manifest, verify_update
 from .vex import VexDocument, VexStatement
 from .vuln import AdvisoryFeed, scan, triage_summary
-from .vuln.feed import Advisory
+from .vuln.feed import Advisory, AffectedRange
 
 #: The morning the fictional advisory lands. Deliberately after 11 September
 #: 2026, the date the Article 14 obligations begin to apply.
@@ -197,8 +197,7 @@ def demo_feed() -> AdvisoryFeed:
     ], source="offline demonstration feed")
 
 
-def _range(purl: str, introduced: str, fixed: str):
-    from .vuln.feed import AffectedRange
+def _range(purl: str, introduced: str, fixed: str) -> AffectedRange:
 
     return AffectedRange(purl=purl, introduced=introduced, fixed=fixed)
 

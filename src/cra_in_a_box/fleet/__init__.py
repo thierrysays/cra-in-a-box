@@ -1,8 +1,8 @@
 """Product and device inventory, with the Article 13(8) support period."""
 
 from .inventory import (
-    CRA_CLASSES,
     CONFORMITY_ROUTE,
+    CRA_CLASSES,
     MINIMUM_SUPPORT_YEARS,
     TECHDOC_RETENTION_YEARS,
     Device,

@@ -1,12 +1,12 @@
 """Offline advisory feed and the scanner."""
 
+from ..purl import purl_base
 from .feed import (
     Advisory,
     AdvisoryFeed,
     AffectedRange,
     VersionUnorderable,
     compare_versions,
-    purl_base,
 )
 from .scan import Finding, scan, triage_summary
 

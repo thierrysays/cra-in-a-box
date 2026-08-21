@@ -15,8 +15,8 @@ customers is exposed?" unanswerable.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Iterable
 
 from ..clock import add_years, iso, parse_iso
@@ -223,17 +223,18 @@ class Fleet:
         """
         expiring, expired, supported = [], [], []
         for product in self.products.values():
-            row = {
+            days_remaining = product.support_days_remaining(now)
+            row: dict[str, Any] = {
                 "product_id": product.product_id,
                 "name": product.name,
                 "support_period_end": product.support_period_end,
-                "days_remaining": product.support_days_remaining(now),
+                "days_remaining": days_remaining,
                 "devices": len(self.devices_of(product.product_id)),
                 "techdoc_retention_until": product.techdoc_retention_until,
             }
             if not product.in_support(now):
                 expired.append(row)
-            elif row["days_remaining"] <= horizon_days:
+            elif days_remaining <= horizon_days:
                 expiring.append(row)
             else:
                 supported.append(row)

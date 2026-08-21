@@ -15,7 +15,12 @@ from cra_in_a_box.errors import ConfigurationError, SbomInvalid, VexInvalid
 from cra_in_a_box.sbom import Component, build_sbom, coverage, diff_sboms, validate_sbom
 from cra_in_a_box.vex import VexDocument, VexStatement
 from cra_in_a_box.vuln import compare_versions, purl_base, scan
-from cra_in_a_box.vuln.feed import Advisory, AdvisoryFeed, AffectedRange, VersionUnorderable
+from cra_in_a_box.vuln.feed import (
+    Advisory,
+    AdvisoryFeed,
+    AffectedRange,
+    VersionUnorderable,
+)
 
 
 # ---------------------------------------------------------------------- SBOM
