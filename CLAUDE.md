@@ -12,7 +12,7 @@ carry a legal deadline, with every dismissal owned by a named author.
 ```bash
 pip install -e ".[dev]"
 make test          # 110 tests, ~0.3s
-make demo          # whole chain -> ./run (12 artefacts)
+make demo          # whole chain -> ./run (13 artefacts + 2 firmware payloads)
 make scan          # coverage + scan; both exit non-zero on a finding, by design
 crab deadlines --aware-at 2026-09-15T07:20:00Z    # the one-shot utility
 python -m pytest tests/test_article14.py -k awareness

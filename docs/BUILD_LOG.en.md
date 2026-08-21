@@ -96,7 +96,7 @@ sentence. Signature verification alone would have installed it.
 ### State at end of day
 
 - 110 tests, all passing, 0.3 s
-- `crab demo` produces twelve artefacts and a deterministic run
+- `crab demo` produces thirteen artefacts, two firmware payloads, and a deterministic run
 - `crab scan` and `crab sbom coverage` exit non-zero on findings, so both belong
   in CI rather than in an annual review
 - No real advisory feed has been ingested; every CVE in the demonstration is

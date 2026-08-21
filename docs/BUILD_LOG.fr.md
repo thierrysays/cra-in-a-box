@@ -101,7 +101,7 @@ tient en une phrase. La seule vérification de signature l'aurait installée.
 ### État en fin de journée
 
 - 110 tests, tous verts, 0,3 s
-- `crab demo` produit douze artefacts et une exécution déterministe
+- `crab demo` produit treize artefacts, deux charges utiles de micrologiciel et une exécution déterministe
 - `crab scan` et `crab sbom coverage` sortent en code non nul sur constat : les
   deux relèvent de la CI, non d'une revue annuelle
 - Aucun flux d'avis réel ingéré ; tous les CVE de la démonstration sont fictifs
